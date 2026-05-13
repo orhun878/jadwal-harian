@@ -3,193 +3,233 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Jadwal To-Do List Harian</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <title>Jadwal Fokus Harian</title>
     <style>
         body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f3f4f6; /* bg-gray-100 */
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
         }
-        .task-done {
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+        }
+        .controls {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+        button.active {
+            background-color: #2ecc71;
+        }
+        .schedule-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .task {
+            display: flex;
+            align-items: center;
+            padding: 15px;
+            border-bottom: 1px solid #eee;
+            transition: all 0.3s;
+        }
+        .task:last-child {
+            border-bottom: none;
+        }
+        .task:hover {
+            background-color: #f9f9f9;
+        }
+        .time-block {
+            font-weight: bold;
+            color: #e74c3c;
+            min-width: 120px;
+        }
+        .task-name {
+            flex-grow: 1;
+            font-size: 16px;
+        }
+        input[type="checkbox"] {
+            transform: scale(1.5);
+            margin-right: 15px;
+            cursor: pointer;
+        }
+        .completed .task-name {
             text-decoration: line-through;
-            color: #9ca3af; /* text-gray-400 */
+            color: #95a5a6;
+        }
+        .completed .time-block {
+            color: #95a5a6;
+        }
+        #status-bar {
+            margin-top: 20px;
+            background: #ddd;
+            height: 20px;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        #progress {
+            background: #2ecc71;
+            height: 100%;
+            width: 0%;
+            transition: width 0.5s;
+        }
+        .break {
+            background-color: #e8f6f3;
+            font-style: italic;
         }
     </style>
 </head>
-<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+<body>
 
-    <div class="max-w-3xl mx-auto">
-        <header class="mb-8 text-center">
-            <h1 class="text-3xl font-bold text-gray-900 mb-2">Jadwal Fokus Harian</h1>
-            <p class="text-gray-600">09:00 - 20:00</p>
-        </header>
-
-        <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
-            <ul id="schedule-list" class="divide-y divide-gray-200">
-                
-                <!-- Sesi Pagi -->
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-blue-600 truncate">09:00 - 10:30 (Sesi Pagi: Deep Work)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Melanjutkan paper "Integrasi Blockchain dan IoT pada Smart Egg Incubator"</p>
-                        </div>
-                    </div>
-                </li>
-
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-blue-600 truncate">10:30 - 12:00 (Sesi Pagi: Deep Work)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Membuat Paper "Evaluasi Keamanan Blockchain dan SSI pada Akses Kontrol Smarthome"</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Istirahat Siang -->
-                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-yellow-600 truncate">12:00 - 13:00</p>
-                            <p class="text-base font-medium text-gray-700">Istirahat, Makan Siang, dan Ibadah</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Sesi Siang -->
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-green-600 truncate">13:00 - 14:30 (Sesi Siang: Pemahaman Konsep)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Belajar fundamental Blockchain dan Smart Contract</p>
-                        </div>
-                    </div>
-                </li>
-
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-green-600 truncate">14:30 - 15:30 (Sesi Siang: Persiapan UTS)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Kecerdasan Komputasional (Machine Learning)</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Istirahat Sore -->
-                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                             <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-yellow-600 truncate">15:30 - 16:00</p>
-                            <p class="text-base font-medium text-gray-700">Jeda Istirahat Sore / Ibadah</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Sesi Sore -->
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-purple-600 truncate">16:00 - 17:30 (Sesi Sore: Persiapan UTS)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Teknologi Mobile Multiplatform</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Istirahat Malam -->
-                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                             <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-yellow-600 truncate">17:30 - 18:30</p>
-                            <p class="text-base font-medium text-gray-700">Istirahat, Makan Malam, dan Ibadah Maghrib</p>
-                        </div>
-                    </div>
-                </li>
-
-                <!-- Sesi Malam -->
-                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
-                    <div class="flex items-center">
-                        <div class="flex-shrink-0 mr-4">
-                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-sm font-medium text-purple-600 truncate">18:30 - 20:00 (Sesi Malam: Persiapan UTS)</p>
-                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Forensic Digital</p>
-                        </div>
-                    </div>
-                </li>
-
-            </ul>
-        </div>
-        
-        <div class="mt-6 text-center">
-             <p class="text-sm text-gray-500">Progress: <span id="progress-text">0</span>/6 Tugas Selesai</p>
-             <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2 max-w-xs mx-auto">
-                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
-            </div>
-        </div>
-
+    <h1>Jadwal Fokus Harian</h1>
+    
+    <div class="controls">
+        <button id="alarmBtn" onclick="toggleAlarm()">Aktifkan Alarm Jadwal</button>
+        <p id="alarmStatus" style="color: #e74c3c; font-size: 14px; margin-top: 10px;">Alarm belum aktif. Klik tombol di atas agar browser mengizinkan suara alarm.</p>
     </div>
 
+    <!-- Elemen Audio tersembunyi untuk suara alarm -->
+    <audio id="alarmSound" src="https://assets.mixkit.co/active_storage/sfx/2869/2869-preview.mp3" preload="auto"></audio>
+
+    <div class="schedule-list" id="todo-list">
+        <!-- List akan digenerate via JavaScript -->
+    </div>
+
+    <div id="status-bar">
+        <div id="progress"></div>
+    </div>
+    <p style="text-align: center; margin-top: 10px;" id="progress-text">0 / 6 Tugas Selesai</p>
+
     <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            const checkboxes = document.querySelectorAll('.task-checkbox');
-            const progressText = document.getElementById('progress-text');
-            const progressBar = document.getElementById('progress-bar');
-            const totalTasks = checkboxes.length;
+        const schedule = [
+            { time: "09.00 - 10.30", alarm: "09:00", title: "Melanjutkan paper Integrasi Blockchain & IoT (Smart Egg Incubator)", type: "task" },
+            { time: "10.30 - 12.00", alarm: "10:30", title: "Membuat Paper Evaluasi Keamanan Blockchain & SSI (SLR)", type: "task" },
+            { time: "12.00 - 13.00", alarm: "12:00", title: "Istirahat, Makan Siang, Ibadah", type: "break" },
+            { time: "13.00 - 14.30", alarm: "13:00", title: "Belajar Blockchain dan Smart Contract", type: "task" },
+            { time: "14.30 - 15.30", alarm: "14:30", title: "Belajar Materi UTS Kecerdasan Komputasional (Machine Learning)", type: "task" },
+            { time: "15.30 - 16.00", alarm: "15:30", title: "Istirahat Sore & Ibadah", type: "break" },
+            { time: "16.00 - 17.30", alarm: "16:00", title: "Belajar Materi UTS Teknologi Mobile Multiplatform", type: "task" },
+            { time: "17.30 - 18.30", alarm: "17:30", title: "Istirahat Maghrib", type: "break" },
+            { time: "18.30 - 20.00", alarm: "18:30", title: "Belajar Materi UTS Forensic Digital", type: "task" },
+            { time: "20.00", alarm: "20:00", title: "Jadwal Selesai! Waktunya istirahat total.", type: "break" }
+        ];
 
-            function updateProgress() {
-                let completedTasks = 0;
-                checkboxes.forEach((checkbox) => {
-                    const taskTextElement = checkbox.closest('li').querySelector('.task-text');
-                    
-                    if (checkbox.checked) {
-                        completedTasks++;
-                        taskTextElement.classList.add('task-done');
-                    } else {
-                        taskTextElement.classList.remove('task-done');
-                    }
-                });
+        let alarmEnabled = false;
+        let lastAlarmRung = "";
 
-                progressText.textContent = completedTasks;
-                const percentage = (completedTasks / totalTasks) * 100;
-                progressBar.style.width = `${percentage}%`;
+        // Render Todo List
+        const listContainer = document.getElementById('todo-list');
+        schedule.forEach((item, index) => {
+            const div = document.createElement('div');
+            div.className = `task ${item.type === 'break' ? 'break' : ''}`;
+            
+            if (item.type === 'task') {
+                div.innerHTML = `
+                    <input type="checkbox" onchange="updateProgress(this)">
+                    <div class="time-block">${item.time}</div>
+                    <div class="task-name">${item.title}</div>
+                `;
+            } else {
+                div.innerHTML = `
+                    <div class="time-block">${item.time}</div>
+                    <div class="task-name">${item.title}</div>
+                `;
             }
-
-            checkboxes.forEach(checkbox => {
-                checkbox.addEventListener('change', updateProgress);
-            });
+            listContainer.appendChild(div);
         });
+
+        // Update Progress Bar
+        function updateProgress() {
+            const checkboxes = document.querySelectorAll('input[type="checkbox"]');
+            let completed = 0;
+            
+            checkboxes.forEach(cb => {
+                if (cb.checked) {
+                    completed++;
+                    cb.parentElement.classList.add('completed');
+                } else {
+                    cb.parentElement.classList.remove('completed');
+                }
+            });
+
+            const percentage = (completed / checkboxes.length) * 100;
+            document.getElementById('progress').style.width = percentage + '%';
+            document.getElementById('progress-text').innerText = `${completed} / ${checkboxes.length} Tugas Selesai`;
+        }
+
+        // Fitur Alarm
+        function toggleAlarm() {
+            const btn = document.getElementById('alarmBtn');
+            const status = document.getElementById('alarmStatus');
+            const audio = document.getElementById('alarmSound');
+            
+            if (!alarmEnabled) {
+                // Memainkan dan mem-pause audio sebentar untuk mendapatkan izin browser
+                audio.play().then(() => {
+                    audio.pause();
+                    audio.currentTime = 0;
+                    alarmEnabled = true;
+                    btn.innerText = "Alarm Aktif 🔔";
+                    btn.classList.add('active');
+                    status.innerText = "Alarm sedang berjalan. Pastikan tab browser ini tidak ditutup.";
+                    status.style.color = "#2ecc71";
+                }).catch(error => {
+                    alert("Gagal mengaktifkan alarm. Pastikan volume menyala.");
+                });
+            } else {
+                alarmEnabled = false;
+                btn.innerText = "Aktifkan Alarm Jadwal";
+                btn.classList.remove('active');
+                status.innerText = "Alarm dimatikan.";
+                status.style.color = "#e74c3c";
+            }
+        }
+
+        function checkTime() {
+            if (!alarmEnabled) return;
+
+            const now = new Date();
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const currentTime = `${hours}:${minutes}`;
+
+            // Cegah alarm berbunyi berkali-kali dalam menit yang sama
+            if (currentTime === lastAlarmRung) return;
+
+            const currentSession = schedule.find(s => s.alarm === currentTime);
+
+            if (currentSession) {
+                lastAlarmRung = currentTime;
+                const audio = document.getElementById('alarmSound');
+                audio.play();
+                
+                // Menunda alert agar suara sempat dimainkan dulu
+                setTimeout(() => {
+                    alert(`⏰ PENGINGAT JADWAL!\n\nSaatnya: ${currentSession.title}`);
+                }, 500);
+            }
+        }
+
+        // Cek waktu setiap 10 detik
+        setInterval(checkTime, 10000);
+
     </script>
 </body>
 </html>
