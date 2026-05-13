@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jadwal To-Do List Harian</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f4f6; /* bg-gray-100 */
+        }
+        .task-done {
+            text-decoration: line-through;
+            color: #9ca3af; /* text-gray-400 */
+        }
+    </style>
+</head>
+<body class="min-h-screen py-8 px-4 sm:px-6 lg:px-8">
+
+    <div class="max-w-3xl mx-auto">
+        <header class="mb-8 text-center">
+            <h1 class="text-3xl font-bold text-gray-900 mb-2">Jadwal Fokus Harian</h1>
+            <p class="text-gray-600">09:00 - 20:00</p>
+        </header>
+
+        <div class="bg-white shadow-xl rounded-2xl overflow-hidden">
+            <ul id="schedule-list" class="divide-y divide-gray-200">
+                
+                <!-- Sesi Pagi -->
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-blue-600 truncate">09:00 - 10:30 (Sesi Pagi: Deep Work)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Melanjutkan paper "Integrasi Blockchain dan IoT pada Smart Egg Incubator"</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-blue-600 truncate">10:30 - 12:00 (Sesi Pagi: Deep Work)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Membuat Paper "Evaluasi Keamanan Blockchain dan SSI pada Akses Kontrol Smarthome"</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Istirahat Siang -->
+                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-yellow-600 truncate">12:00 - 13:00</p>
+                            <p class="text-base font-medium text-gray-700">Istirahat, Makan Siang, dan Ibadah</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Sesi Siang -->
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-green-600 truncate">13:00 - 14:30 (Sesi Siang: Pemahaman Konsep)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Belajar fundamental Blockchain dan Smart Contract</p>
+                        </div>
+                    </div>
+                </li>
+
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-green-600 truncate">14:30 - 15:30 (Sesi Siang: Persiapan UTS)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Kecerdasan Komputasional (Machine Learning)</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Istirahat Sore -->
+                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                             <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-yellow-600 truncate">15:30 - 16:00</p>
+                            <p class="text-base font-medium text-gray-700">Jeda Istirahat Sore / Ibadah</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Sesi Sore -->
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-purple-600 truncate">16:00 - 17:30 (Sesi Sore: Persiapan UTS)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Teknologi Mobile Multiplatform</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Istirahat Malam -->
+                <li class="px-6 py-4 bg-gray-50 border-l-4 border-yellow-400">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                             <svg class="h-5 w-5 text-yellow-500" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-yellow-600 truncate">17:30 - 18:30</p>
+                            <p class="text-base font-medium text-gray-700">Istirahat, Makan Malam, dan Ibadah Maghrib</p>
+                        </div>
+                    </div>
+                </li>
+
+                <!-- Sesi Malam -->
+                <li class="px-6 py-4 hover:bg-gray-50 transition duration-150 ease-in-out">
+                    <div class="flex items-center">
+                        <div class="flex-shrink-0 mr-4">
+                            <input type="checkbox" class="h-5 w-5 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer task-checkbox">
+                        </div>
+                        <div class="flex-1 min-w-0">
+                            <p class="text-sm font-medium text-purple-600 truncate">18:30 - 20:00 (Sesi Malam: Persiapan UTS)</p>
+                            <p class="text-base font-semibold text-gray-900 task-text">Belajar Materi UTS Forensic Digital</p>
+                        </div>
+                    </div>
+                </li>
+
+            </ul>
+        </div>
+        
+        <div class="mt-6 text-center">
+             <p class="text-sm text-gray-500">Progress: <span id="progress-text">0</span>/6 Tugas Selesai</p>
+             <div class="w-full bg-gray-200 rounded-full h-2.5 mt-2 max-w-xs mx-auto">
+                <div id="progress-bar" class="bg-blue-600 h-2.5 rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const checkboxes = document.querySelectorAll('.task-checkbox');
+            const progressText = document.getElementById('progress-text');
+            const progressBar = document.getElementById('progress-bar');
+            const totalTasks = checkboxes.length;
+
+            function updateProgress() {
+                let completedTasks = 0;
+                checkboxes.forEach((checkbox) => {
+                    const taskTextElement = checkbox.closest('li').querySelector('.task-text');
+                    
+                    if (checkbox.checked) {
+                        completedTasks++;
+                        taskTextElement.classList.add('task-done');
+                    } else {
+                        taskTextElement.classList.remove('task-done');
+                    }
+                });
+
+                progressText.textContent = completedTasks;
+                const percentage = (completedTasks / totalTasks) * 100;
+                progressBar.style.width = `${percentage}%`;
+            }
+
+            checkboxes.forEach(checkbox => {
+                checkbox.addEventListener('change', updateProgress);
+            });
+        });
+    </script>
+</body>
+</html>
